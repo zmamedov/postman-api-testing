@@ -1,0 +1,21 @@
+name: Postman API Tests
+
+on:
+  push:
+    branches: [ main ] 
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  postman-run:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run Postman Collection
+        uses: postmanlabs/postman-cli-action@v1
+        with:
+          api-key: ${{ secrets.POSTMAN_API_KEY }}
+          command: >
+            collection run ${{ secrets.POSTMAN_COLLECTION_ID }}
+            --environment ${{ secrets.POSTMAN_ENV_ID }}
