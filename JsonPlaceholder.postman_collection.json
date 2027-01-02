@@ -1023,19 +1023,22 @@
             {
               "listen": "test",
               "script": {
-                "exec": [
-                  "pm.test(\"Step 2: Resource is accessible\", () => {\r",
-                  "    // In real project status code have to be 200, \r",
-                  "    // but JSONPlaceholder - fake api and returns status code 404\r",
-                  "    pm.expect(pm.response.code).to.be.oneOf([200, 404]);\r",
-                  "    // Check ID\r",
-                  "    pm.expect(pm.response.json().id).to.eql(pm.environment.get(\"e2e_post_id\"));\r",
-                  "});\r",
-                  ""
-                ],
                 "type": "text/javascript",
-                "packages": {},
-                "requests": {}
+                "exec": [
+                  "pm.test(\"Step 2: Resource is accessible\", () => {",
+                  "    // In real project status code have to be 200, ",
+                  "    // but JSONPlaceholder - fake api and returns status code 404",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 404]);",
+                  "    ",
+                  "    if (pm.response.code === 200) {",
+                  "        pm.expect(pm.response.json().id).to.eql(Number(pm.environment.get(\"e2e_post_id\")));",
+                  "    } else {",
+                  "        // 404 — expected behaviour of fake API; response should be empty",
+                  "        pm.expect(pm.response.json()).to.be.empty;",
+                  "    }",
+                  "});",
+                  ""
+                ]
               }
             }
           ],
